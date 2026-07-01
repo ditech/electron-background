@@ -21,7 +21,7 @@ export interface AutoUpdaterOptions {
  *
  * For more info, see https://www.electron.build/auto-update
  */
-export class AutoUpdater<T extends { autoUpdateChannel?: string }> implements InitPlugin<T> {
+export class AutoUpdater<T extends { autoUpdateChannel?: string, autoUpdaterChannel?: string }> implements InitPlugin<T> {
   /**
    * @constructor
    * 
@@ -33,7 +33,7 @@ export class AutoUpdater<T extends { autoUpdateChannel?: string }> implements In
    ) { }
 
   public async afterReady({ config, log }: NonBrowserWindowInitContext<T>): Promise<void> {
-    const channel = this.options.channel || config.autoUpdateChannel;
+    const channel = this.options.channel || config.autoUpdaterChannel || config.autoUpdateChannel;
     if (this.enabled && channel) {
       this.startAutoUpdater(channel);
     } else if (this.enabled) {
