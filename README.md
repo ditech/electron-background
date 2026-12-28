@@ -14,7 +14,7 @@ npm install @dimensional-innovations/electron-background
 
 This package is published as ES modules only and requires Electron 28 or later.
 
-- Load it with `import` from an ESM main process (a `.mjs` file, or `"type": "module"` in your `package.json`). Bundled apps need their main process output set to ESM. A CommonJS main process can `require()` it only on Electron versions that ship Node 22.12 or later.
+- Load it with `import` from an ESM main process (a `.mjs` file, or `"type": "module"` in your `package.json`). A bundler that leaves this package as an external dependency needs ESM output for the main process. A CommonJS main process can `require()` it only on Electron versions that ship Node 22.12 or later.
 - **Do not `await init()` at the top level of your main file.** Electron does not become ready until the main module has finished loading, so the app hangs. Call `init()` without `await`, or chain `.then()`.
 - Call `init()` before any other top-level `await`. Otherwise Electron may already be ready when the `beforeReady` plugins run, which is too late for work such as registering privileged schemes.
 - The examples use `import.meta.dirname`, which needs Electron 30 or later. On Electron 28 and 29, use `path.dirname(fileURLToPath(import.meta.url))`, importing `fileURLToPath` from `url`.
