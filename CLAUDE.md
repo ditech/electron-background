@@ -80,13 +80,16 @@ All plugins implement the `InitPlugin` interface (src/init.ts). Common patterns:
 ## Key Implementation Details
 
 ### TypeScript Configuration
-- Target: ES2016
-- Module: CommonJS
+- Target: ES2022
+- Module: NodeNext. The package is ESM only (`"type": "module"`)
+- Relative imports use `.ts` extensions, which `rewriteRelativeImportExtensions` changes to `.js` in the emitted JavaScript
+- CommonJS dependencies may not expose named ESM exports (`electron-updater` is read through its default export). A successful build does not prove an import works at runtime
 - Strict mode enabled
 - Outputs to dist/ with declaration files (.d.ts)
+- `tsc` is TypeScript 7 (installed as `@typescript/native`). The `typescript` package is aliased to `@typescript/typescript6`, because typescript-eslint does not support TypeScript 7 yet
 
 ### ESLint Configuration
-Uses TypeScript ESLint with recommended rules. Project reference points to tsconfig.json.
+`.eslintrc.cjs` uses TypeScript ESLint with recommended rules. Project reference points to tsconfig.json.
 
 ### Security Settings
 The init function sets `ELECTRON_DISABLE_SECURITY_WARNINGS=true`. Window security settings (nodeIntegration, contextIsolation, webSecurity) are set per-window via the options passed to each window class. These settings are appropriate for kiosk-style applications but should be reviewed for web-facing apps.

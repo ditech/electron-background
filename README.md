@@ -10,6 +10,15 @@ A TypeScript library that simplifies Electron app initialization through a plugi
 npm install @dimensional-innovations/electron-background
 ```
 
+### Requirements
+
+This package is published as ES modules only and requires Electron 28 or later.
+
+- Load it with `import` from an ESM main process (a `.mjs` file, or `"type": "module"` in your `package.json`). Bundled apps need their main process output set to ESM. A CommonJS main process can `require()` it only on Electron versions that ship Node 22.12 or later.
+- **Do not `await init()` at the top level of your main file.** Electron does not become ready until the main module has finished loading, so the app hangs. Call `init()` without `await`, or chain `.then()`.
+- Call `init()` before any other top-level `await`. Otherwise Electron may already be ready when the `beforeReady` plugins run, which is too late for work such as registering privileged schemes.
+- The examples use `import.meta.dirname`, which needs Electron 30 or later. On Electron 28 and 29, use `path.dirname(fileURLToPath(import.meta.url))`, importing `fileURLToPath` from `url`.
+
 ### Setup for Vue CLI / Webpack
 
 If you are using the Vue CLI, add the following to your main or background file.
@@ -34,7 +43,7 @@ init({
   ],
   plugins: [
     new PrivilegedSchemes(['app']),
-    new StaticFileDir('app', path.join(__dirname, '../renderer')),
+    new StaticFileDir('app', path.join(import.meta.dirname, '../renderer')),
     new AutoUpdater({ channel: 'stable' }),
     new DevTools([DevToolExtensions.VUEJS_DEVTOOLS]),
   ],
@@ -62,7 +71,7 @@ init({
     () => new KioskBrowserWindow({ 
       appUrl: process.env['ELECTRON_RENDERER_URL']
         ? process.env['ELECTRON_RENDERER_URL']
-        : `file://${path.join(__dirname, '../renderer/index.html')`,
+        : `file://${path.join(import.meta.dirname, '../renderer/index.html')`,
     }),
   ],
   plugins: [
@@ -179,7 +188,7 @@ init({
   ],
   plugins: [
     new PrivilegedSchemes(['app']),
-    new StaticFileDir('app', path.join(__dirname, '../renderer')),
+    new StaticFileDir('app', path.join(import.meta.dirname, '../renderer')),
     new AutoUpdater({ channel: 'stable' }),
   ],
 });
@@ -265,10 +274,10 @@ new PrivilegedSchemes(['app', 'media'])
 Registers a custom scheme to serve static files from a local directory. Runs in `afterReady`.
 
 ```typescript
-new StaticFileDir('app', path.join(__dirname, '../renderer'))
+new StaticFileDir('app', path.join(import.meta.dirname, '../renderer'))
 
 // A separate scheme for media assets
-new StaticFileDir('media', path.join(__dirname, '../assets'))
+new StaticFileDir('media', path.join(import.meta.dirname, '../assets'))
 ```
 
 #### TouchEvents
@@ -377,7 +386,7 @@ init({
   ],
   plugins: [
     new PrivilegedSchemes(['app']),
-    new StaticFileDir('app', path.join(__dirname, '../renderer')),
+    new StaticFileDir('app', path.join(import.meta.dirname, '../renderer')),
     new SpanAllDisplays(),
   ],
 });
