@@ -1,8 +1,8 @@
 import { app } from 'electron';
 import log from 'electron-log';
-import { BrowserWindowInitContext, InitContext, NonBrowserWindowInitContext } from './InitContext';
-import { InitPlugin } from './InitPlugin';
-import { AppBrowserWindow } from './windows/AppBrowserWindow';
+import { BrowserWindowInitContext, InitContext, NonBrowserWindowInitContext } from './InitContext.ts';
+import { InitPlugin } from './InitPlugin.ts';
+import { AppBrowserWindow } from './windows/AppBrowserWindow.ts';
 
 export interface InitOptions<T> {
   config: () => T | Promise<T>;

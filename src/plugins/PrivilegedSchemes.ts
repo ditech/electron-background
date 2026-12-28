@@ -1,5 +1,5 @@
 import { protocol } from 'electron';
-import { InitPlugin } from '../InitPlugin';
+import { InitPlugin } from '../InitPlugin.ts';
 
 /**
  * Registers schemes as privileged.

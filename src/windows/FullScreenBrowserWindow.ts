@@ -1,7 +1,7 @@
 import { app, screen } from 'electron';
 import merge from 'lodash.merge';
-import { AppBrowserWindow, AppBrowserWindowConstructorOptions } from "./AppBrowserWindow";
-import { getTargetDisplay } from './util';
+import { AppBrowserWindow, AppBrowserWindowConstructorOptions } from "./AppBrowserWindow.ts";
+import { getTargetDisplay } from './util.ts';
 
 export interface FullScreenBrowserWindowConstructorOptions extends AppBrowserWindowConstructorOptions {
   /**

@@ -1,7 +1,7 @@
 import { app } from 'electron';
 import { BACKBONE_DEBUGGER, EMBER_INSPECTOR, ExtensionReference, installExtension, JQUERY_DEBUGGER, MOBX_DEVTOOLS, REACT_DEVELOPER_TOOLS, REDUX_DEVTOOLS, VUEJS_DEVTOOLS } from 'electron-devtools-installer';
-import { InitPlugin } from '../InitPlugin';
-import { BrowserWindowInitContext } from '../InitContext';
+import { InitPlugin } from '../InitPlugin.ts';
+import { BrowserWindowInitContext } from '../InitContext.ts';
 
 // Support backwards compatibility
 export type Extension = ExtensionReference;

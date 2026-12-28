@@ -2,8 +2,15 @@
   "name": "@dimensional-innovations/electron-background",
   "version": "3.0.5",
   "description": "A TypeScript library that simplifies Electron app initialization through a plugin-based architecture.",
+  "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
   "files": [
     "dist/**/*"
   ],
@@ -53,6 +60,6 @@
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   },
   "peerDependencies": {
-    "electron": ">=16.0.0"
+    "electron": ">=28.0.0"
   }
 }

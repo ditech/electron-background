@@ -1,4 +1,4 @@
-import { AppBrowserWindow } from "./windows/AppBrowserWindow";
+import { AppBrowserWindow } from "./windows/AppBrowserWindow.ts";
 
 /**
  * The context object passed to each plugin during the init process.
