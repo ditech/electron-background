@@ -1,6 +1,6 @@
 import { protocol } from 'electron';
 import { basename, dirname, join, normalize } from 'path';
-import { InitPlugin } from '../InitPlugin';
+import { InitPlugin } from '../InitPlugin.ts';
 
 /**
  * Registers a custom scheme to serve static files. 

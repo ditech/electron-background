@@ -1,6 +1,6 @@
 import { app } from 'electron';
-import { InitContext } from '../InitContext';
-import { InitPlugin } from '../InitPlugin';
+import { InitContext } from '../InitContext.ts';
+import { InitPlugin } from '../InitPlugin.ts';
 
 /**
  * Enforces that only a single instance of the app can run at the same time.

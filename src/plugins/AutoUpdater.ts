@@ -1,8 +1,8 @@
 import { app } from 'electron';
 import electronLog from 'electron-log';
-import { autoUpdater } from 'electron-updater';
-import { InitPlugin } from '../InitPlugin';
-import { NonBrowserWindowInitContext } from '../InitContext';
+import electronUpdater from 'electron-updater';
+import { InitPlugin } from '../InitPlugin.ts';
+import { NonBrowserWindowInitContext } from '../InitContext.ts';
 
 /**
  * Options for configuring the AutoUpdater plugin.
@@ -42,6 +42,9 @@ export class AutoUpdater<T extends { autoUpdateChannel?: string, autoUpdaterChan
   }
 
   private startAutoUpdater(autoUpdaterChannel: string): void {
+    // electron-updater is CommonJS, so autoUpdater is only reachable through the default export.
+    // It is read here because the first access creates the updater instance.
+    const { autoUpdater } = electronUpdater;
     const threeMinutes = 180000;
 
     autoUpdater.channel = autoUpdaterChannel;

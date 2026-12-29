@@ -1,5 +1,5 @@
 import { app } from 'electron';
-import { InitPlugin } from '../InitPlugin';
+import { InitPlugin } from '../InitPlugin.ts';
 
 /**
  * Enables touch events in the app.

@@ -1,7 +1,7 @@
 import { app } from 'electron';
 import axios from 'axios';
-import { InitContext, NonBrowserWindowInitContext } from '../InitContext';
-import { InitPlugin } from '../InitPlugin';
+import { InitContext, NonBrowserWindowInitContext } from '../InitContext.ts';
+import { InitPlugin } from '../InitPlugin.ts';
 
 /**
  * Options used to define the request used to monitor the app.

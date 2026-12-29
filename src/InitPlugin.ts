@@ -1,4 +1,4 @@
-import { BeforeReadyInitContext, NonBrowserWindowInitContext, BrowserWindowInitContext } from "./InitContext";
+import { BeforeReadyInitContext, NonBrowserWindowInitContext, BrowserWindowInitContext } from "./InitContext.ts";
 
 /**
  * A plugin is used to execute logic at various stages during the init process.
