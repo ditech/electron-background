@@ -1,6 +1,6 @@
 {
   "name": "@dimensional-innovations/electron-background",
-  "version": "3.0.5",
+  "version": "4.0.0",
   "description": "A TypeScript library that simplifies Electron app initialization through a plugin-based architecture.",
   "type": "module",
   "main": "dist/index.js",
